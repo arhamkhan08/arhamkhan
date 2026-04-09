@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;700;900&display=swap');
+
+:root {
+    --primary: #6366f1; /* Indigo */
+    --accent: #f43f5e;  /* Rose */
+    --bg: #020617;
+    --card-bg: rgba(30, 41, 59, 0.5);
+    --text: #f8fafc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* Glass Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    padding: 20px 10%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    background: rgba(2, 6, 23, 0.8);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.logo { font-size: 1.2rem; font-weight: 900; letter-spacing: 2px; }
+.logo span { color: var(--primary); }
+.nav-links { display: flex; list-style: none; gap: 40px; }
+.nav-links a { text-decoration: none; color: #94a3b8; font-weight: 500; font-size: 0.9rem; transition: 0.3s; }
+.nav-links a:hover { color: var(--primary); text-shadow: 0 0 10px var(--primary); }
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.15), transparent 50%),
+                radial-gradient(circle at bottom left, rgba(244, 63, 94, 0.1), transparent 50%);
+}
+
+.hero h1 { font-size: 6rem; font-weight: 900; line-height: 0.9; margin-bottom: 20px; }
+.hero p { max-width: 600px; margin: 0 auto; color: #94a3b8; font-size: 1.2rem; }
+
+.badge {
+    background: #1e293b;
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.7rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    border: 1px solid rgba(255,255,255,0.1);
+    color: var(--primary);
+}
+
+.hero-btns { margin-top: 40px; display: flex; gap: 15px; justify-content: center; }
+.btn { padding: 14px 40px; border-radius: 8px; text-decoration: none; font-weight: 700; transition: 0.3s; }
+.primary { background: var(--primary); color: white; box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4); }
+.outline { border: 1px solid #334155; color: white; }
+.btn:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
+/* Sections */
+.section { padding: 120px 10%; }
+.section-title { font-size: 3rem; font-weight: 900; margin-bottom: 60px; text-transform: uppercase; }
+.section-title span { color: var(--primary); opacity: 0.5; }
+
+/* Grid & Cards */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--card-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 40px;
+    border-radius: 20px;
+    transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card:hover {
+    border-color: var(--primary);
+    background: rgba(30, 41, 59, 0.8);
+    transform: translateY(-10px);
+}
+
+.tag { color: var(--primary); font-size: 0.7rem; font-weight: 900; letter-spacing: 1px; margin-bottom: 20px; display: block; }
+.project-card h3 { font-size: 1.8rem; margin-bottom: 15px; }
+.project-card p { color: #64748b; font-size: 0.95rem; margin-bottom: 30px; line-height: 1.6; }
+.project-card a { color: white; text-decoration: none; font-weight: 700; font-size: 0.8rem; letter-spacing: 1px; border-bottom: 2px solid var(--primary); padding-bottom: 5px; transition: 0.3s; }
+.project-card a:hover { color: var(--primary); }
+
+/* Footer */
+footer { text-align: center; padding: 100px 10%; background: #010413; border-top: 1px solid rgba(255,255,255,0.05); }
+.social-links { margin: 40px 0; display: flex; justify-content: center; gap: 30px; }
+.social-links a { color: #475569; text-decoration: none; font-weight: 700; transition: 0.3s; }
+.social-links a:hover { color: white; }
+
+@media (max-width: 768px) {
+    .hero h1 { font-size: 3.5rem; }
+    .section { padding: 80px 5%; }
+}
